@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thang bảng lương cho người lao động nước ngoài — Build Talents · Samsung SDV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFF1EC; --card:#FFFFFF; --ink:#17242C; --muted:#5C6660; --line:#D9DBD2;
+    --brass:#A07C39; --brass-soft:#F3EBDA; --brass-line:#E7DCC2;
+    --jade:#2C5D4F; --jade-soft:#E3EDE7;
+    --shadow:0 1px 2px rgba(23,36,44,.04), 0 10px 30px rgba(23,36,44,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Be Vietnam Pro',system-ui,sans-serif; background:var(--paper); color:var(--ink);
+    line-height:1.62; font-weight:400; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  .serif{font-family:'Spectral',Georgia,serif}
+  .doc{max-width:880px;margin:0 auto;padding:0 30px 90px}
+  a{color:inherit}
+
+  /* ── COVER ── */
+  .cover{
+    background:var(--ink); color:#EFF1EC; min-height:96vh;
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:56px clamp(28px,7vw,88px); position:relative; overflow:hidden;
+  }
+  .cover::before{
+    content:""; position:absolute; right:-140px; top:-120px; width:520px; height:520px;
+    border:1px solid rgba(160,124,57,.30); border-radius:50%;
+  }
+  .cover::after{
+    content:""; position:absolute; right:-60px; top:-40px; width:340px; height:340px;
+    border:1px solid rgba(44,93,79,.45); border-radius:50%;
+  }
+  .cover-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+  .cover-brand{font-family:'Spectral',serif;font-weight:700;font-size:22px;letter-spacing:.01em}
+  .cover-brand b{color:var(--brass)}
+  .cover-kind{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#9AA8A1}
+  .cover-mid{position:relative;z-index:2;margin:auto 0}
+  .cover-eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);font-weight:600;margin-bottom:28px}
+  .cover h1{
+    font-family:'Spectral',serif;font-weight:500;font-size:clamp(38px,7vw,66px);
+    line-height:1.05;letter-spacing:-.015em;max-width:16ch;color:#fff;
+  }
+  .cover .lead{
+    font-family:'Spectral',serif;font-style:italic;font-weight:400;color:#B9C6BF;
+    font-size:clamp(17px,2.6vw,22px);margin-top:26px;max-width:40ch;
+  }
+  .cover-line{width:60px;height:2px;background:var(--brass);margin:32px 0 0;border-radius:2px}
+  .cover-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;border-top:1px solid rgba(239,241,236,.18);padding-top:26px}
+  .cover-for .lbl,.cover-by .lbl{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8E9C95;margin-bottom:8px}
+  .cover-for .val{font-family:'Spectral',serif;font-size:28px;font-weight:600}
+  .cover-by{text-align:right}
+  .cover-by .nm{font-size:16px;font-weight:600;color:#fff}
+  .cover-by .rl{font-size:12.5px;color:#AEBBB4;margin-top:3px}
+  .cover-by .cr{font-size:12px;color:var(--brass);margin-top:6px;font-weight:500}
+  .cover-by .dt{font-size:12px;color:#8E9C95;margin-top:10px}
+
+  /* ── TOPBAR (running) ── */
+  .topbar{display:flex;justify-content:space-between;align-items:center;max-width:880px;margin:0 auto;padding:20px 30px 16px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .brand .mark{font-family:'Spectral',serif;font-weight:700;font-size:18px}
+  .brand .mark b{color:var(--brass)}
+  .brand .tag{font-size:10.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+  .doctype{font-size:10.5px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+
+  /* ── TOC ── */
+  .toc{margin:46px 0 8px}
+  .kicker{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass);font-weight:600;margin-bottom:14px}
+  .toc h2,.block-h{font-family:'Spectral',serif;font-weight:600;font-size:clamp(24px,4vw,30px);letter-spacing:-.01em}
+  .toc ol{list-style:none;margin-top:22px}
+  .toc li{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .toc li:last-child{border-bottom:none}
+  .toc .tnum{font-family:'Spectral',serif;color:var(--brass);font-weight:600;width:34px;flex:none}
+  .toc .tdot{flex:1;border-bottom:1px dotted #C3C8BE;transform:translateY(-4px)}
+  .toc .ttag{color:var(--muted);font-size:12px;letter-spacing:.04em;flex:none}
+
+  /* ── Intro ── */
+  .intro{margin:52px 0 0;font-size:17px;line-height:1.72;color:#28353c;padding-left:20px;border-left:2px solid var(--brass)}
+  .intro b{font-weight:600;color:var(--ink)}
+
+  /* ── Signature diagram ── */
+  .thesis{margin:44px 0 6px}
+  .thesis svg{width:100%;height:auto;display:block}
+
+  /* ── Summary table ── */
+  .section{margin-top:66px}
+  .sum{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{text-align:left;padding:14px 22px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;background:#f7f8f5;border-bottom:1px solid var(--line)}
+  thead th.num-col{text-align:right}
+  tbody td{padding:13px 22px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+  tbody td.num-col{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr.total td{font-weight:600;background:#faf9f4}
+  .sum td:first-child{font-weight:600;color:var(--ink);width:32%}
+  .sum td:nth-child(2){color:#37444b}
+  .sum td.cite{font-size:11.5px;color:var(--muted);width:26%}
+  .cell-sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px}
+
+  /* ── Section header ── */
+  .sec-head{margin-bottom:8px}
+  .sec-tag{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--brass)}
+  .sec-tag::before{content:"";width:26px;height:1.5px;background:currentColor;display:inline-block}
+  .sec-head h2{font-family:'Spectral',serif;font-weight:600;font-size:clamp(26px,4vw,34px);letter-spacing:-.01em;margin-top:10px}
+  .section.jade .sec-tag{color:var(--jade)}
+  .section.jade .sec-head h2 span{color:var(--jade)}
+  .section.brass .sec-head h2 span{color:var(--brass)}
+
+  /* ── Numbered items ── */
+  .items{margin-top:28px;display:flex;flex-direction:column}
+  .item{display:grid;grid-template-columns:60px 1fr;gap:6px;padding:24px 4px 24px 0;border-top:1px solid var(--line)}
+  .item:last-child{border-bottom:1px solid var(--line)}
+  .item .num{font-family:'Spectral',serif;font-size:19px;font-weight:600;color:var(--brass);line-height:1.5}
+  .section.jade .item .num{color:var(--jade)}
+  .item h3{font-size:16.5px;font-weight:600;letter-spacing:-.005em;margin-bottom:7px;line-height:1.4}
+  .item p{font-size:14.5px;color:#37444b;line-height:1.66}
+  .item p b{color:var(--ink);font-weight:600}
+  .basis{margin-top:10px;font-size:12px;color:var(--brass);letter-spacing:.01em}
+  .section.jade .basis{color:var(--jade)}
+  .basis b{font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;margin-right:6px}
+
+  /* ── Data tables (bracket / bhxh) ── */
+  .dtable{margin:34px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .dhead{padding:20px 22px 15px;border-bottom:1px solid var(--line)}
+  .dhead .dtag{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);font-weight:600;margin-bottom:7px}
+  .dhead h3{font-family:'Spectral',serif;font-size:19px;font-weight:600}
+  .dnote{padding:14px 22px 18px;font-size:12px;color:var(--muted);line-height:1.6;background:#fbfcfa;border-top:1px solid var(--line)}
+  .bband{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:8px;vertical-align:baseline}
+
+  /* ── Callout ── */
+  .callout{margin:36px 0;background:var(--jade);color:#eef4f0;border-radius:14px;padding:28px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .callout::before{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border:1px solid rgba(255,255,255,.14);border-radius:50%}
+  .callout::after{content:"";position:absolute;right:8px;top:8px;width:118px;height:118px;border:1px solid rgba(255,255,255,.10);border-radius:50%}
+  .callout .ctag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#bcd6cb;font-weight:600;margin-bottom:11px;position:relative}
+  .callout h3{font-family:'Spectral',serif;font-size:21px;font-weight:600;margin-bottom:10px;position:relative}
+  .callout p{font-size:14.5px;line-height:1.68;color:#dce8e1;position:relative;max-width:62ch}
+  .callout .cbasis{margin-top:12px;font-size:11.5px;color:#9EC0B4;position:relative}
+
+  /* ── Exempt allowances box ── */
+  .exempt{margin:34px 0 6px;background:var(--brass-soft);border:1px solid var(--brass-line);border-radius:14px;padding:24px 26px}
+  .exempt .etag{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);font-weight:600;margin-bottom:6px}
+  .exempt h3{font-family:'Spectral',serif;font-size:20px;font-weight:600;color:#4a3d24;margin-bottom:16px}
+  .exempt ul{list-style:none;display:flex;flex-direction:column;gap:13px}
+  .exempt li{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:13.5px;color:#4a3d24;line-height:1.55}
+  .exempt li .dot{margin-top:2px}
+  .exempt li b{color:#3a2f18}
+  .exempt li .lb{display:block;font-size:11px;color:#8a7238;margin-top:3px;letter-spacing:.02em}
+  .exempt .warn{margin-top:16px;padding-top:14px;border-top:1px solid var(--brass-line);font-size:12.5px;color:#7a6534;line-height:1.55}
+
+  /* ── Illustration ── */
+  .illus{margin:34px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .illus .ihead{padding:20px 22px 15px;border-bottom:1px solid var(--line)}
+  .illus .ihead .itag{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);font-weight:600;margin-bottom:7px}
+  .illus .ihead h3{font-family:'Spectral',serif;font-size:19px;font-weight:600}
+  .illus .assume{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .caption{padding:15px 22px 18px;font-size:12px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);background:#fbfcfa}
+
+  /* ── Checklist ── */
+  .checklist{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px 26px}
+  .check{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .check:last-child{border-bottom:none}
+  .check .box{flex:none;width:22px;height:22px;border:1.5px solid var(--jade);border-radius:6px;margin-top:1px;display:flex;align-items:center;justify-content:center}
+  .check .box svg{width:12px;height:12px}
+  .check p{font-size:14.5px;line-height:1.55}
+
+  /* ── References ── */
+  .refs{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px}
+  .refs .rtag{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+  .refs h3{font-family:'Spectral',serif;font-size:19px;font-weight:600;margin-bottom:16px}
+  .refs ul{list-style:none;columns:2;column-gap:34px;font-size:12.5px;color:#37444b;line-height:1.5}
+  .refs li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line)}
+  .refs li b{color:var(--ink);font-weight:600}
+
+  /* ── Note ── */
+  .note{margin-top:40px;padding:22px 26px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:12px}
+  .note .ntag{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);font-weight:600;margin-bottom:9px}
+  .note p{font-size:13px;color:#4a4d43;line-height:1.66}
+
+  /* ── Footer ── */
+  .foot{margin-top:50px;padding-top:28px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
+  .foot .fbrand .m{font-family:'Spectral',serif;font-weight:700;font-size:20px}
+  .foot .fbrand .m b{color:var(--brass)}
+  .foot .fbrand .s{font-size:12px;color:var(--muted);margin-top:4px}
+  .foot .fauthor{text-align:right;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .foot .fauthor .nm{color:var(--ink);font-weight:600;font-size:14px}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  .print-foot{display:none}
+
+  @media (max-width:640px){
+    .doc{padding:0 18px 60px}
+    .topbar{padding:16px 18px 14px}
+    .brand .tag{display:none}
+    .cover{padding:40px 24px}
+    .cover-bottom{flex-direction:column;align-items:flex-start}
+    .cover-by{text-align:left}
+    .item{grid-template-columns:40px 1fr}
+    thead th,tbody td{padding-left:15px;padding-right:15px}
+    .sum td:first-child,.sum td.cite{width:auto}
+    .refs ul{columns:1}
+    .foot{flex-direction:column;align-items:flex-start}
+    .foot .fauthor{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  @page{size:A4;margin:15mm 13mm 18mm}
+  @media print{
+    body{background:#fff}
+    .topbar,.doc{max-width:none}
+    .reveal{opacity:1;transform:none}
+    .cover{min-height:auto;height:262mm;page-break-after:always}
+    .toc,.section,.refs,.note{page-break-inside:auto}
+    .item,.check,.callout,.illus,.dtable,.exempt,.sum,.foot,.sec-head{page-break-inside:avoid}
+    .section{page-break-before:auto}
+    .callout,.illus,.checklist,.sum,.note,.dtable,.exempt,.refs{box-shadow:none}
+    .print-foot{display:block;position:fixed;bottom:6mm;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#9AA29B}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ COVER ============ -->
+  <section class="cover">
+    <div class="cover-top">
+      <div class="cover-brand serif">Build<b>Talents</b></div>
+      <div class="cover-kind">Tài liệu tư vấn chuyên môn</div>
+    </div>
+    <div class="cover-mid">
+      <div class="cover-eyebrow">Quản trị đãi ngộ · Nhân sự cấp cao</div>
+      <h1 class="serif">Xây dựng thang bảng lương cho người lao động nước ngoài</h1>
+      <p class="lead">Tuân thủ pháp luật · Công bằng nội bộ · Cạnh tranh thị trường lao động</p>
+      <div class="cover-line"></div>
+    </div>
+    <div class="cover-bottom">
+      <div class="cover-for">
+        <div class="lbl">Chuẩn bị cho</div>
+        <div class="val serif">Samsung SDV</div>
+      </div>
+      <div class="cover-by">
+        <div class="lbl">Tác giả</div>
+        <div class="nm">Rosie Đào Hạnh Giang</div>
+        <div class="rl">Founder / CEO — Build Talents</div>
+        <div class="cr">SPHRi™ (HRCI) · WIAL Action Learning Coach</div>
+        <div class="dt">Tháng 7, 2026 · Cập nhật quy định đến 07/2026</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BODY ============ -->
+  <div class="topbar">
+    <div class="brand"><span class="mark serif">Build<b>Talents</b></span><span class="tag">Tư vấn Quản trị Nhân sự</span></div>
+    <span class="doctype">Samsung SDV · 2026</span>
+  </div>
+
+  <div class="doc">
+
+    <!-- TOC -->
+    <section class="toc reveal in">
+      <div class="kicker">Nội dung</div>
+      <h2 class="serif">Mục lục</h2>
+      <ol>
+        <li><span class="tnum">—</span><a href="#tomtat">Tóm tắt pháp lý nhanh</a><span class="tdot"></span><span class="ttag">Bảng tra cứu</span></li>
+        <li><span class="tnum">I</span><a href="#phaply">Nền tảng pháp lý</a><span class="tdot"></span><span class="ttag">7 vấn đề · có căn cứ</span></li>
+        <li><span class="tnum">—</span><a href="#bieuthue">Biểu thuế TNCN 5 bậc &amp; cơ cấu BHXH</a><span class="tdot"></span><span class="ttag">Bảng chi tiết</span></li>
+        <li><span class="tnum">—</span><a href="#mienthue">Phụ cấp được miễn / giảm thuế</a><span class="tdot"></span><span class="ttag">Tối ưu hợp pháp</span></li>
+        <li><span class="tnum">—</span><a href="#minhhoa">Minh họa gross–net theo cư trú</a><span class="tdot"></span><span class="ttag">Mô phỏng</span></li>
+        <li><span class="tnum">II</span><a href="#quantri">Nguyên tắc quản trị</a><span class="tdot"></span><span class="ttag">6 nguyên tắc</span></li>
+        <li><span class="tnum">—</span><a href="#checklist">Danh mục kiểm tra trước khi ký</a><span class="tdot"></span><span class="ttag">7 bước</span></li>
+        <li><span class="tnum">—</span><a href="#cancu">Danh mục căn cứ pháp lý</a><span class="tdot"></span><span class="ttag">Tham chiếu</span></li>
+      </ol>
+    </section>
+
+    <!-- Intro -->
+    <p class="intro reveal">
+      Thang lương dành cho chuyên gia nước ngoài luôn nằm ở giao điểm của ba ràng buộc: <b>tuân thủ pháp luật Việt Nam, công bằng với đội ngũ nội bộ, và cạnh tranh được trên thị trường nhân sự cấp cao</b>. Tài liệu này hệ thống lại những vấn đề pháp lý cốt lõi kèm căn cứ điều luật (cập nhật đến tháng 7/2026) cùng các nguyên tắc quản trị đi kèm, để gói đãi ngộ vừa an toàn về tuân thủ, vừa có căn cứ bảo vệ được trước cả nội bộ lẫn cơ quan quản lý.
+    </p>
+
+    <!-- Thesis diagram -->
+    <section class="thesis reveal">
+      <svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ba ràng buộc hội tụ về một thang lương bền vững">
+        <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L7,4 L0,8" fill="none" stroke="#B9BFB6" stroke-width="1.2"/></marker></defs>
+        <path d="M150,96 C220,150 300,175 405,196" fill="none" stroke="#C7CDC3" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <path d="M410,110 L410,182" fill="none" stroke="#C7CDC3" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <path d="M670,96 C600,150 520,175 415,196" fill="none" stroke="#C7CDC3" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <g><circle cx="150" cy="70" r="40" fill="#F3EBDA" stroke="#A07C39" stroke-width="1.5"/><text x="150" y="66" text-anchor="middle" font-family="Spectral, serif" font-size="15" font-weight="600" fill="#A07C39">Pháp lý</text><text x="150" y="83" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="9" fill="#8a6d34">Tuân thủ</text></g>
+        <g><circle cx="410" cy="70" r="42" fill="#EBEEEA" stroke="#17242C" stroke-width="1.5"/><text x="410" y="65" text-anchor="middle" font-family="Spectral, serif" font-size="14" font-weight="600" fill="#17242C">Công bằng</text><text x="410" y="82" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="9" fill="#5C6660">nội bộ</text></g>
+        <g><circle cx="670" cy="70" r="40" fill="#E3EDE7" stroke="#2C5D4F" stroke-width="1.5"/><text x="670" y="66" text-anchor="middle" font-family="Spectral, serif" font-size="14" font-weight="600" fill="#2C5D4F">Thị trường</text><text x="670" y="83" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="9" fill="#396357">cạnh tranh</text></g>
+        <g><rect x="270" y="196" width="280" height="72" rx="12" fill="#17242C"/><text x="410" y="228" text-anchor="middle" font-family="Spectral, serif" font-size="17" font-weight="600" fill="#ffffff">Thang lương chuyên gia</text><text x="410" y="251" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="12" letter-spacing="1" fill="#A9C2B7">an toàn &amp; bền vững</text></g>
+      </svg>
+    </section>
+
+    <!-- ===== SUMMARY TABLE ===== -->
+    <section class="section reveal" id="tomtat">
+      <div class="sec-head"><span class="sec-tag">Tra cứu nhanh</span><h2 class="serif">Tóm tắt pháp lý</h2></div>
+      <div class="sum">
+        <table>
+          <thead><tr><th>Nội dung</th><th>Quy định áp dụng 2026</th><th>Căn cứ</th></tr></thead>
+          <tbody>
+            <tr><td>Lương tối thiểu vùng</td><td>3.700.000 – 5.310.000đ/tháng (Vùng IV → I); áp dụng chung, không phân biệt quốc tịch</td><td class="cite">NĐ 293/2025/NĐ-CP</td></tr>
+            <tr><td>Đăng ký thang bảng lương</td><td>Không phải gửi cơ quan nhà nước; tự xây dựng, công bố, lưu giải trình</td><td class="cite">Điều 93 BLLĐ 2019</td></tr>
+            <tr><td>Đồng tiền trả lương</td><td>VND, hoặc <b>ngoại tệ</b> cho người nước ngoài nếu ghi trong HĐLĐ</td><td class="cite">Điều 95.2 BLLĐ 2019</td></tr>
+            <tr><td>BHXH bắt buộc (HĐ ≥12 tháng)</td><td>Người lao động 9,5% · doanh nghiệp 20,5%</td><td class="cite">Luật BHXH 2024; NĐ 158/2025</td></tr>
+            <tr><td>Trần đóng BHXH</td><td>46.800.000đ → <b>50.600.000đ</b> (từ 01/7/2026)</td><td class="cite">20× mức tham chiếu</td></tr>
+            <tr><td>Bảo hiểm thất nghiệp</td><td>Không áp dụng cho người nước ngoài</td><td class="cite">Luật Việc làm 2025</td></tr>
+            <tr><td>Thuế TNCN — cư trú</td><td>Lũy tiến 5 bậc 5%–35%; thu nhập toàn cầu</td><td class="cite">Luật 109/2025/QH15</td></tr>
+            <tr><td>Thuế TNCN — không cư trú</td><td>20% toàn phần trên thu nhập tại VN; không giảm trừ</td><td class="cite">Điều 18 TT 111/2013</td></tr>
+            <tr><td>Giảm trừ gia cảnh</td><td>Bản thân 15,5tr · mỗi người phụ thuộc 6,2tr/tháng</td><td class="cite">NQ 110/2025/UBTVQH15</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== SECTION I ===== -->
+    <section class="section brass reveal" id="phaply">
+      <div class="sec-head"><span class="sec-tag">Phần I</span><h2 class="serif">Nền tảng <span>pháp lý</span></h2></div>
+      <div class="items">
+
+        <div class="item"><div class="num">01</div><div>
+          <h3>Bản chất thang bảng lương hiện nay</h3>
+          <p>Từ 01/01/2021, doanh nghiệp <b>không còn phải gửi thang bảng lương cho cơ quan quản lý nhà nước</b>; chỉ cần tự xây dựng, tham khảo ý kiến tổ chức đại diện người lao động tại cơ sở (nếu có), công bố công khai tại nơi làm việc và lưu để giải trình khi thanh tra. Với chuyên gia nước ngoài, cách an toàn là thiết kế dải lương chuyên gia/quản lý riêng nằm trong cùng kiến trúc ngạch bậc — thỏa thuận cá nhân trong dải đó nhưng vẫn có cấu trúc và hồ sơ.</p>
+          <div class="basis"><b>Căn cứ</b>Điều 93 Bộ luật Lao động 2019</div>
+        </div></div>
+
+        <div class="item"><div class="num">02</div><div>
+          <h3>Sàn lương tối thiểu vùng — không phân biệt quốc tịch</h3>
+          <p>Mức lương tối thiểu vùng 2026 áp dụng thống nhất cho cả lao động Việt Nam và nước ngoài, từ <b>3.700.000đ</b> (Vùng IV) đến <b>5.310.000đ/tháng</b> (Vùng I). Với chuyên gia, sàn này gần như không ràng buộc, nhưng về pháp lý vẫn là mức sàn tuyệt đối cho công việc giản đơn nhất trong điều kiện bình thường.</p>
+          <div class="basis"><b>Căn cứ</b>Nghị định 293/2025/NĐ-CP (áp dụng từ 01/01/2026)</div>
+        </div></div>
+
+        <div class="item"><div class="num">03</div><div>
+          <h3>Trả lương theo giá trị công việc</h3>
+          <p>Luật yêu cầu trả lương bình đẳng cho công việc có giá trị tương đương. Phần trả cao hơn cho chuyên gia nước ngoài cần có <b>căn cứ giải thích được</b> — độ khan hiếm năng lực, tính di động quốc tế, mặt bằng thị trường chuyên gia — chứ không dựa trên quốc tịch.</p>
+          <div class="basis"><b>Căn cứ</b>Điều 90 &amp; Điều 94 Bộ luật Lao động 2019</div>
+        </div></div>
+
+        <div class="item"><div class="num">04</div><div>
+          <h3>Đồng tiền trả lương</h3>
+          <p>Mặc định trả bằng VND, nhưng với người lao động nước ngoài tại Việt Nam thì tiền lương <b>có thể trả bằng ngoại tệ</b> nếu được ghi rõ trong hợp đồng và tuân thủ quy định quản lý ngoại hối. Dù trả bằng ngoại tệ, thuế và bảo hiểm vẫn kê khai, nộp bằng VND theo tỷ giá quy đổi.</p>
+          <div class="basis"><b>Căn cứ</b>Điều 95.2 BLLĐ 2019; Pháp lệnh Ngoại hối</div>
+        </div></div>
+
+        <div class="item"><div class="num">05</div><div>
+          <h3>Bảo hiểm xã hội bắt buộc</h3>
+          <p>Từ 01/7/2025, chuyên gia có hợp đồng lao động từ đủ 12 tháng trở lên thuộc diện đóng bắt buộc: <b>người lao động 9,5%</b>, <b>doanh nghiệp 20,5%</b>. Người nước ngoài không tham gia bảo hiểm thất nghiệp. Trần đóng từ 01/7/2026 là <b>50,6 triệu đồng/tháng</b> — phần lương vượt trần không đóng BHXH nhưng vẫn chịu thuế. Miễn trừ: di chuyển nội bộ doanh nghiệp, đã đủ tuổi nghỉ hưu khi ký, hoặc điều ước quốc tế có quy định khác.</p>
+          <div class="basis"><b>Căn cứ</b>Điều 2, 31, 33, 34 Luật BHXH 2024; NĐ 158/2025/NĐ-CP</div>
+        </div></div>
+
+        <div class="item"><div class="num">06</div><div>
+          <h3>Thuế thu nhập cá nhân — biến số lớn nhất về "net"</h3>
+          <p>Tình trạng cư trú quyết định toàn bộ cách tính. <b>Cá nhân cư trú</b> (≥183 ngày hoặc có nơi ở thường xuyên): biểu lũy tiến 5 bậc 5%–35%, giảm trừ bản thân 15,5 triệu và mỗi người phụ thuộc 6,2 triệu/tháng, tính trên thu nhập toàn cầu. <b>Cá nhân không cư trú</b>: thuế suất cố định 20% trên thu nhập phát sinh tại Việt Nam, không giảm trừ. Chuyên gia đến giữa năm thường bắt đầu ở diện không cư trú rồi chuyển sang cư trú sau 183 ngày — chênh lệch phải đưa vào ngân sách <b>trước khi ký</b>, đặc biệt khi cam kết lương net.</p>
+          <div class="basis"><b>Căn cứ</b>Luật Thuế TNCN 109/2025/QH15; TT 111/2013/TT-BTC</div>
+        </div></div>
+
+        <div class="item"><div class="num">07</div><div>
+          <h3>Đồng bộ hồ sơ giấy phép lao động</h3>
+          <p>Chức danh, mô tả công việc và mức lương phải <b>nhất quán</b> giữa giấy phép lao động, hợp đồng lao động và hồ sơ thuế. Sử dụng lao động nước ngoài không có giấy phép lao động bị xử phạt, đồng thời không xây dựng thang bảng lương cũng bị phạt (tổ chức 10–20 triệu đồng).</p>
+          <div class="basis"><b>Căn cứ</b>NĐ 152/2020/NĐ-CP; NĐ 12/2022/NĐ-CP</div>
+        </div></div>
+
+      </div>
+
+      <!-- Samsung callout -->
+      <div class="callout reveal">
+        <div class="ctag">Lưu ý riêng cho Samsung SDV</div>
+        <h3 class="serif">Hiệp định BHXH Việt Nam – Hàn Quốc</h3>
+        <p>Từ 01/01/2024, Hiệp định song phương về BHXH giữa Việt Nam và Hàn Quốc có hiệu lực. Người Hàn Quốc tham gia BHXH tại Việt Nam được cộng dồn thời gian với quá trình đã tham gia trong nước, tránh đóng trùng. Với tỷ trọng chuyên gia Hàn Quốc cao, đây là điểm cần rà soát kỹ để tối ưu chi phí và quyền lợi.</p>
+        <div class="cbasis">Căn cứ: Hiệp định về BHXH giữa Việt Nam và Hàn Quốc (hiệu lực 01/01/2024)</div>
+      </div>
+    </section>
+
+    <!-- ===== TAX BRACKET + BHXH TABLES ===== -->
+    <section class="section reveal" id="bieuthue">
+      <div class="sec-head"><span class="sec-tag">Chi tiết</span><h2 class="serif">Biểu thuế &amp; cơ cấu bảo hiểm</h2></div>
+
+      <div class="dtable">
+        <div class="dhead"><div class="dtag">Thuế TNCN</div><h3 class="serif">Biểu lũy tiến 5 bậc — cá nhân cư trú</h3></div>
+        <table>
+          <thead><tr><th>Bậc</th><th>Thu nhập tính thuế / tháng</th><th class="num-col">Thuế suất</th><th class="num-col">Số trừ (tính nhanh)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Đến 10 triệu</td><td class="num-col">5%</td><td class="num-col">0</td></tr>
+            <tr><td>2</td><td>Trên 10 – 30 triệu</td><td class="num-col">10%</td><td class="num-col">0,5 triệu</td></tr>
+            <tr><td>3</td><td>Trên 30 – 60 triệu</td><td class="num-col">20%</td><td class="num-col">3,5 triệu</td></tr>
+            <tr><td>4</td><td>Trên 60 – 100 triệu</td><td class="num-col">30%</td><td class="num-col">9,5 triệu</td></tr>
+            <tr><td>5</td><td>Trên 100 triệu</td><td class="num-col">35%</td><td class="num-col">14,5 triệu</td></tr>
+          </tbody>
+        </table>
+        <div class="dnote">Thu nhập tính thuế = tổng thu nhập − các khoản miễn − bảo hiểm bắt buộc − giảm trừ gia cảnh. Công thức nhanh: <b>Thuế = TNTT × thuế suất bậc − số trừ</b>. Áp dụng kỳ tính thuế 2026 (từ 01/01/2026) theo Điều 9 Luật Thuế TNCN 109/2025/QH15.</div>
+      </div>
+
+      <div class="dtable">
+        <div class="dhead"><div class="dtag">BHXH bắt buộc</div><h3 class="serif">Cơ cấu đóng cho người nước ngoài (HĐ ≥ 12 tháng)</h3></div>
+        <table>
+          <thead><tr><th>Quỹ</th><th class="num-col">Người lao động</th><th class="num-col">Doanh nghiệp</th></tr></thead>
+          <tbody>
+            <tr><td><span class="bband" style="background:#2C5D4F"></span>Hưu trí – tử tuất</td><td class="num-col">8%</td><td class="num-col">14%</td></tr>
+            <tr><td><span class="bband" style="background:#4E8776"></span>Ốm đau – thai sản</td><td class="num-col">—</td><td class="num-col">3%</td></tr>
+            <tr><td><span class="bband" style="background:#A07C39"></span>Bảo hiểm y tế</td><td class="num-col">1,5%</td><td class="num-col">3%</td></tr>
+            <tr><td><span class="bband" style="background:#C9A24E"></span>Tai nạn LĐ – bệnh nghề nghiệp</td><td class="num-col">—</td><td class="num-col">0,5%</td></tr>
+            <tr><td>Bảo hiểm thất nghiệp</td><td class="num-col">Không áp dụng</td><td class="num-col">Không áp dụng</td></tr>
+            <tr class="total"><td>Tổng cộng</td><td class="num-col">9,5%</td><td class="num-col">20,5%</td></tr>
+          </tbody>
+        </table>
+        <div class="dnote">Trần tiền lương đóng BHXH = 20× mức tham chiếu: <b>46,8 triệu đồng đến 30/6/2026</b>, tăng lên <b>50,6 triệu đồng từ 01/7/2026</b>. Căn cứ: Luật BHXH 2024 (41/2024/QH15); NĐ 158/2025/NĐ-CP; QĐ 595/QĐ-BHXH; NĐ 58/2020/NĐ-CP.</div>
+      </div>
+    </section>
+
+    <!-- ===== EXEMPT ALLOWANCES ===== -->
+    <section class="section reveal" id="mienthue">
+      <div class="sec-head"><span class="sec-tag">Tối ưu hợp pháp</span><h2 class="serif">Phụ cấp được miễn / giảm thuế</h2></div>
+      <div class="exempt">
+        <div class="etag">Cấu trúc qua bên thứ ba</div>
+        <h3 class="serif">Các khoản đãi ngộ chuyên gia có ưu đãi thuế</h3>
+        <ul>
+          <li><span class="dot">◆</span><div><b>Học phí con (mầm non → THPT) tại Việt Nam</b> do doanh nghiệp trả trực tiếp cho trường: miễn hoàn toàn khỏi thu nhập chịu thuế.<span class="lb">Tiết g.7 điểm g khoản 2 Điều 2 TT 111/2013/TT-BTC</span></div></li>
+          <li><span class="dot">◆</span><div><b>Vé máy bay khứ hồi về phép:</b> miễn 01 lần/năm cho chuyên gia (và về nước), phải quy định trong HĐLĐ.<span class="lb">Tiết g.6 điểm g khoản 2 Điều 2 TT 111/2013/TT-BTC</span></div></li>
+          <li><span class="dot">◆</span><div><b>Tiền nhà doanh nghiệp trả hộ:</b> tính vào thu nhập chịu thuế nhưng <b>giới hạn ở 15% tổng thu nhập chịu thuế</b> (chưa gồm tiền nhà) — phần vượt 15% được miễn. Đây là miễn một phần, không miễn toàn bộ.<span class="lb">Tiết đ.1 điểm đ khoản 2 Điều 2 TT 111/2013 (sửa đổi TT 92/2015)</span></div></li>
+          <li><span class="dot">◆</span><div><b>Bảo hiểm sức khỏe không tích lũy</b> do doanh nghiệp mua: không tính vào thu nhập chịu thuế.<span class="lb">TT 92/2015/TT-BTC sửa đổi tiết đ.2</span></div></li>
+          <li><span class="dot">◆</span><div><b>Trợ cấp chuyển vùng một lần</b> khi chuyên gia đến Việt Nam: miễn theo mức ghi trong HĐLĐ.<span class="lb">Khoản 1 Điều 11 TT 92/2015/TT-BTC</span></div></li>
+        </ul>
+        <div class="warn"><b>Lưu ý:</b> các khoản trả cho vợ/con của chuyên gia (ngoài học phí con bậc mầm non–THPT) vẫn tính vào thu nhập chịu thuế. Doanh nghiệp cần lưu đầy đủ hợp đồng thuê nhà, vé máy bay, chứng từ thanh toán để giải trình khi kiểm tra.</div>
+      </div>
+    </section>
+
+    <!-- ===== ILLUSTRATION ===== -->
+    <section class="section reveal" id="minhhoa">
+      <div class="sec-head"><span class="sec-tag">Mô phỏng</span><h2 class="serif">Tác động của cư trú lên gói lương</h2></div>
+      <div class="illus">
+        <div class="ihead">
+          <div class="itag">Minh họa</div>
+          <h3 class="serif">So sánh cư trú và không cư trú — cùng mức gross</h3>
+          <p class="assume">Giả định: lương gross 80.000.000đ/tháng, 0 người phụ thuộc, áp dụng từ 01/7/2026 (trần BHXH 50,6 triệu · giảm trừ bản thân 15,5 triệu · biểu 5 bậc).</p>
+        </div>
+        <table>
+          <thead><tr><th>Chỉ tiêu (đồng/tháng)</th><th class="num-col">Cá nhân cư trú<span class="cell-sub">HĐ ≥ 12 tháng</span></th><th class="num-col">Không cư trú<span class="cell-sub">ngắn hạn</span></th></tr></thead>
+          <tbody>
+            <tr><td>BHXH + BHYT người lao động (9,5%)</td><td class="num-col">4.807.000</td><td class="num-col">Không thuộc diện</td></tr>
+            <tr><td>Thuế TNCN<span class="cell-sub">Cư trú: lũy tiến 5 bậc · Không cư trú: 20% toàn phần</span></td><td class="num-col">8.438.600</td><td class="num-col">16.000.000</td></tr>
+            <tr class="total"><td>Thực nhận (net)</td><td class="num-col">≈ 66.754.000</td><td class="num-col">64.000.000</td></tr>
+            <tr><td>Chi phí BHXH phía doanh nghiệp (20,5%)</td><td class="num-col">10.373.000</td><td class="num-col">0</td></tr>
+            <tr class="total"><td>Tổng chi phí doanh nghiệp</td><td class="num-col">≈ 90.373.000</td><td class="num-col">80.000.000</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">Số liệu mang tính minh họa để so sánh cơ chế; cần tính lại theo hồ sơ thực tế từng chuyên gia (số người phụ thuộc, cấu trúc phụ cấp, hiệp định thuế). Cùng một mức gross, chênh lệch về net và tổng chi phí đến từ tình trạng cư trú và diện tham gia BHXH — cần mô hình hóa trước khi ký.</p>
+      </div>
+    </section>
+
+    <!-- ===== SECTION II ===== -->
+    <section class="section jade reveal" id="quantri">
+      <div class="sec-head"><span class="sec-tag">Phần II</span><h2 class="serif">Nguyên tắc <span>quản trị</span></h2></div>
+      <div class="items">
+
+        <div class="item"><div class="num">01</div><div>
+          <h3>Công bằng nội bộ trên một kiến trúc ngạch bậc duy nhất</h3>
+          <p>Đánh giá giá trị công việc để đặt vị trí chuyên gia vào cùng hệ thống ngạch bậc với người Việt. Phần trả thêm nên là một <b>lớp phụ cấp expat tách bạch, hiển thị rõ</b>, chồng lên bậc nền — không thổi phồng bậc lương để che. Nguyên tắc "cùng ngạch, khác gói đãi ngộ" dễ giải thích và dễ bảo vệ.</p>
+        </div></div>
+
+        <div class="item"><div class="num">02</div><div>
+          <h3>Cạnh tranh thị trường — chọn đúng thị trường tham chiếu</h3>
+          <p>Với chuyên gia expat, mặt bằng so sánh thường là <b>thị trường chuyên gia khu vực hoặc quốc gia gốc</b>, không phải mặt bằng lao động địa phương. Xác định rõ vị thế trả lương (ví dụ trung vị hay phân vị 75) và dùng khảo sát lương chuyên biệt cho expat.</p>
+        </div></div>
+
+        <div class="item"><div class="num">03</div><div>
+          <h3>Tư duy tổng đãi ngộ, không chỉ con số lương</h3>
+          <p>Gói chuyên gia gồm nhiều cấu phần: nhà ở, học phí con cái, vé máy bay về phép, hỗ trợ di chuyển, bảo hiểm sức khỏe quốc tế, phụ cấp khó khăn và chính sách cân bằng thuế. Điểm tối ưu: <b>học phí con và vé máy bay về phép được miễn thuế khi trả trực tiếp cho bên thứ ba</b>, tiền nhà được miễn phần vượt 15% — cùng ngân sách nhưng thực nhận cao hơn.</p>
+        </div></div>
+
+        <div class="item"><div class="num">04</div><div>
+          <h3>Quản trị nhận thức nội bộ và lộ trình bản địa hóa</h3>
+          <p>Chênh lệch giữa chuyên gia nước ngoài và nhân sự địa phương dễ tạo cảm giác "hai tầng". Cần minh bạch về lý do chênh lệch và có <b>lộ trình bản địa hóa</b> để khoảng cách không mang tính vĩnh viễn, đồng thời mở đường phát triển cho người Việt.</p>
+        </div></div>
+
+        <div class="item"><div class="num">05</div><div>
+          <h3>Kiểm soát chi phí và ROI</h3>
+          <p>Chi phí một chuyên gia expat thường gấp 2–3 lần vị trí tương đương địa phương. Cần gắn khoản đầu tư này với <b>cam kết chuyển giao năng lực và tri thức, kèm mốc thời gian bàn giao rõ ràng</b> — để chi phí trở thành đầu tư có kết quả đo được.</p>
+        </div></div>
+
+        <div class="item"><div class="num">06</div><div>
+          <h3>Vận hành tuân thủ</h3>
+          <p>Hệ thống tính lương phải xử lý được: quy đổi ngoại tệ, trần đóng BHXH, <b>theo dõi số ngày cư trú theo thời gian thực</b>, thỏa thuận net/gross, và lưu chứng từ phục vụ hậu kiểm.</p>
+        </div></div>
+
+      </div>
+    </section>
+
+    <!-- ===== CHECKLIST ===== -->
+    <section class="section reveal" id="checklist">
+      <div class="sec-head"><span class="sec-tag" style="color:var(--jade)">Danh mục kiểm tra</span><h2 class="serif">Trước khi ký hợp đồng</h2></div>
+      <div class="checklist">
+        <div class="check"><span class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9 L10 3" fill="none" stroke="#2C5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p>Xác định tình trạng cư trú thuế dự kiến và tác động lên net.</p></div>
+        <div class="check"><span class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9 L10 3" fill="none" stroke="#2C5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p>Chốt cơ chế net hay gross, và bên nào chịu phần thuế.</p></div>
+        <div class="check"><span class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9 L10 3" fill="none" stroke="#2C5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p>Chọn đồng tiền trả lương (ngoại tệ hay VND) và kiểm tra điều kiện ngoại hối.</p></div>
+        <div class="check"><span class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9 L10 3" fill="none" stroke="#2C5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p>Rà soát diện tham gia BHXH và áp dụng Hiệp định Việt–Hàn / hiệp định thuế nếu có.</p></div>
+        <div class="check"><span class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9 L10 3" fill="none" stroke="#2C5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p>Định vị vị trí trong ngạch bậc và mức phụ cấp expat tách bạch.</p></div>
+        <div class="check"><span class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9 L10 3" fill="none" stroke="#2C5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p>Cấu trúc phụ cấp (học phí, vé máy bay, tiền nhà) qua bên thứ ba để tối ưu thuế hợp pháp.</p></div>
+        <div class="check"><span class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9 L10 3" fill="none" stroke="#2C5D4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p>Thống nhất lộ trình chuyển giao năng lực và bản địa hóa.</p></div>
+      </div>
+    </section>
+
+    <!-- ===== REFERENCES ===== -->
+    <section class="reveal" id="cancu">
+      <div class="refs">
+        <div class="rtag">Tham chiếu</div>
+        <h3 class="serif">Danh mục căn cứ pháp lý</h3>
+        <ul>
+          <li><b>Bộ luật Lao động 2019</b> (45/2019/QH14) — Điều 90, 93, 94, 95</li>
+          <li><b>Luật BHXH 2024</b> (41/2024/QH15) — Điều 2, 31, 32, 33, 34</li>
+          <li><b>Nghị định 158/2025/NĐ-CP</b> — hướng dẫn BHXH bắt buộc</li>
+          <li><b>Luật Việc làm 2025</b> (74/2025/QH15) — bảo hiểm thất nghiệp</li>
+          <li><b>Luật Thuế TNCN sửa đổi 2025</b> (109/2025/QH15) — biểu 5 bậc, Điều 9</li>
+          <li><b>Thông tư 111/2013/TT-BTC</b> (sửa đổi TT 92/2015) — cư trú, phụ cấp miễn thuế</li>
+          <li><b>Nghị quyết 110/2025/UBTVQH15</b> — mức giảm trừ gia cảnh</li>
+          <li><b>Nghị định 293/2025/NĐ-CP</b> — lương tối thiểu vùng 2026</li>
+          <li><b>Nghị định 161/2026/NĐ-CP</b> — mức tham chiếu / lương cơ sở</li>
+          <li><b>Nghị định 152/2020 &amp; 12/2022/NĐ-CP</b> — lao động nước ngoài, xử phạt</li>
+          <li><b>Quyết định 595/QĐ-BHXH; NĐ 58/2020/NĐ-CP</b> — BHYT, TNLĐ-BNN</li>
+          <li><b>Hiệp định BHXH Việt Nam – Hàn Quốc</b> (hiệu lực 01/01/2024)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- NOTE -->
+    <div class="note reveal">
+      <div class="ntag">Ghi chú chuyên môn</div>
+      <p>Tài liệu tổng hợp quy định có hiệu lực đến tháng 7/2026 và phản ánh quan điểm tư vấn chuyên môn của tác giả. Các tình huống về cư trú thuế, ngoại hối và hiệp định tránh đánh thuế hai lần nên được xác nhận với tư vấn thuế/pháp lý theo từng hồ sơ cụ thể trước khi áp dụng. Số liệu minh họa chỉ nhằm so sánh cơ chế, không thay thế tính toán chính thức trên hồ sơ thực tế.</p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="foot reveal">
+      <div class="fbrand">
+        <div class="m serif">Build<b>Talents</b></div>
+        <div class="s">Tư vấn &amp; Đào tạo Quản trị Nhân sự</div>
+      </div>
+      <div class="fauthor">
+        <div class="nm">Rosie Đào Hạnh Giang</div>
+        Founder / CEO — Build Talents<br>
+        SPHRi™ (HRCI) · WIAL Action Learning Coach<br>
+        © 2026 · hocnghehr.com
+      </div>
+    </footer>
+
+  </div>
+
+  <div class="print-foot">Build Talents · Rosie Đào Hạnh Giang · Tài liệu tư vấn — Samsung SDV · 2026</div>
+
+<script>
+  (function(){
+    var els=document.querySelectorAll('.reveal:not(.in)');
+    if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e)});
+  })();
+</script>
+</body>
+</html>
